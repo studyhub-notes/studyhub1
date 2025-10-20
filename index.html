@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 StudyHub – All Branch Notes & PYQs</title>
+<style>
+body { font-family: 'Arial', sans-serif; margin:0; padding:0; background:#f0f8ff; color:#333; }
+a { text-decoration:none; }
+header { background: linear-gradient(90deg,#0056b3,#00aaff); color:#fff; padding:20px 0; text-align:center; position:sticky; top:0; z-index:1000; }
+header h1 { margin:0; font-size:2.5em; }
+nav a { color:#fff; margin:0 15px; font-weight:bold; cursor:pointer; transition:0.3s; }
+nav a:hover { color:#fffa; text-decoration:underline; }
+.hero { text-align:center; padding:60px 20px; background: linear-gradient(120deg,#cce6ff,#99ddff); }
+.hero h1 { font-size:3em; color:#0056b3; margin-bottom:10px; }
+.hero p { font-size:1.2em; }
+.categories { display:flex; flex-wrap:wrap; justify-content:center; max-width:1100px; margin:30px auto; gap:20px; }
+.category-card { background: linear-gradient(135deg,#ffffff,#d4f1ff); width:250px; border-radius:15px; text-align:center; padding:20px; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.1); transition:0.3s; }
+.category-card:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.2); }
+.category-card img { width:80px; height:80px; margin-bottom:15px; }
+.category-card h3 { color:#0056b3; }
+.section-content { max-width:1100px; margin:30px auto; padding:0 20px; display:none; }
+details { background:#fff; margin-bottom:15px; border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.1); overflow:hidden; }
+summary { padding:15px; font-size:1.2em; color:#fff; background: linear-gradient(90deg,#0056b3,#00aaff); cursor:pointer; transition:0.3s; }
+summary:hover { background: linear-gradient(90deg,#004494,#0077cc); }
+.semester { padding:15px; background:#f9f9f9; border-top:1px solid #ddd; }
+.semester h4 { color:#0056b3; }
+.links a { display:inline-block; margin:5px; padding:8px 15px; background:#00aaff; color:#fff; border-radius:5px; transition:0.3s; }
+.links a:hover { background:#0056b3; }
+.contact-section, .affiliate-section, .blog-section, .career-section, .project-section { background:#fff; max-width:900px; margin:40px auto; padding:30px; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+.contact-section h2, .affiliate-section h2, .blog-section h2, .career-section h2, .project-section h2 { color:#0056b3; margin-bottom:20px; text-align:center; }
+.affiliate-item { display:flex; justify-content:space-between; align-items:center; background:#f9f9f9; margin:10px 0; padding:10px 15px; border-radius:10px; }
+.affiliate-item img { width:70px; height:70px; border-radius:10px; }
+.affiliate-item a { color:#0056b3; font-weight:bold; }
+.blog-post { background:#f7fbff; border-left:4px solid #00aaff; padding:15px; margin:15px 0; border-radius:8px; }
+.blog-post h3 { color:#0056b3; margin:0 0 5px; }
+.blog-post p { margin:5px 0; }
+footer { background:#333; color:#fff; text-align:center; padding:15px 0; margin-top:50px; }
+@media(max-width:768px){ .categories { flex-direction:column; align-items:center; } .affiliate-item { flex-direction:column; text-align:center; } }
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 StudyHub</h1>
+<nav>
+<a onclick="scrollToSection('home')">Home</a>
+<a onclick="showSection('sbte')">SBTE Polytechnic Notes</a>
+<a onclick="showSection('cbse10')">Class 10 CBSE</a>
+<a onclick="showSection('cbse12')">Class 12 CBSE</a>
+<a onclick="showSection('programming')">Programming Languages</a>
+<a onclick="showSection('affiliate')">Affiliate</a>
+<a onclick="showSection('blog')">Blog</a>
+<a onclick="showSection('career')">Career</a>
+<a onclick="showSection('project')">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Welcome to StudyHub!</h1>
+<p>Select a category to access study materials & explore more.</p>
+</div>
+
+<section class="categories">
+<div class="category-card" onclick="showSection('sbte')">
+<img src="https://img.icons8.com/color/96/polytechnic.png" alt="SBTE Logo">
+<h3>SBTE Polytechnic</h3>
+</div>
+<div class="category-card" onclick="showSection('cbse10')">
+<img src="https://img.icons8.com/color/96/school.png" alt="CBSE 10 Logo">
+<h3>Class 10 CBSE</h3>
+</div>
+<div class="category-card" onclick="showSection('cbse12')">
+<img src="https://img.icons8.com/color/96/graduation-cap.png" alt="CBSE 12 Logo">
+<h3>Class 12 CBSE</h3>
+</div>
+<div class="category-card" onclick="showSection('programming')">
+<img src="https://img.icons8.com/color/96/code.png" alt="Programming Logo">
+<h3>Programming Languages</h3>
+</div>
+</section>
+
+<!-- ✅ SBTE Section -->
+<section class="section-content" id="sbte">
+<h2>SBTE Polytechnic Notes</h2>
+<script>
+const branches = [
+  {name:"CSE", icon:"https://img.icons8.com/color/48/computer.png"},
+  {name:"EEE", icon:"https://img.icons8.com/color/48/electronics.png"},
+  {name:"EE", icon:"https://img.icons8.com/color/48/satellite-dish.png"},
+  {name:"ME", icon:"https://img.icons8.com/color/48/engine.png"},
+  {name:"Civil", icon:"https://img.icons8.com/color/48/bridge.png"}
+];
+const subjects = ["Programming","DSA","OS","DBMS","Networking"];
+const types = ["Notes","PYQ","Model Paper"];
+const baseURL = "pdfs/";
+for(let b=0;b<branches.length;b++){
+    document.write('<details><summary><img src="'+branches[b].icon+'" style="width:30px;vertical-align:middle;margin-right:10px;">'+branches[b].name+' Branch</summary>');
+    for(let s=1;s<=6;s++){
+        document.write('<div class="semester"><h4>Semester '+s+'</h4>');
+        for(let t=0;t<types.length;t++){
+            document.write('<details><summary>'+types[t]+'</summary><div class="links">');
+            for(let sub=0;sub<subjects.length;sub++){
+                let fileName = branches[b].name+"_Sem"+s+"_"+subjects[sub]+"_"+types[t]+".pdf";
+                document.write('<a href="'+baseURL+fileName+'" target="_blank">'+subjects[sub]+'</a>');
+            }
+            document.write('</div></details>');
+        }
+        document.write('</div>');
+    }
+    document.write('</details>');
+}
+</script>
+</section>
+
+<!-- ✅ CBSE 10 Section -->
+<section class="section-content" id="cbse10">
+<h2>Class 10 CBSE Notes</h2>
+<details><summary>Maths</summary><div class="links"><a href="#">Notes</a><a href="30-S-1 Maths Standard.pdf">PYQ</a><a href="MathsX model.pdf">Model Paper</a></div></details>
+<details><summary>Science</summary><div class="links"><a href="#">Notes</a><a href="31-S-1_Science.pdf">PYQ</a><a href="science model.pdf">Model Paper</a></div></details>
+<details><summary>Social Science</summary><div class="links"><a href="#">Notes</a><a href="31-S-1_Science.pdf">PYQ</a><a href="science model.pdf">Model Paper</a></div></details>
+<details><summary>Hindi</summary><div class="links"><a href="#">Notes</a><a href="31-S-1_Science.pdf">PYQ</a><a href="science model.pdf">Model Paper</a></div></details>
+<details><summary>English</summary><div class="links"><a href="#">Notes</a><a href="31-S-1_Science.pdf">PYQ</a><a href="science model.pdf">Model Paper</a></div></details>
+</section>
+
+<!-- ✅ CBSE 12 Section -->
+<section class="section-content" id="cbse12">
+<h2>Class 12 CBSE Notes</h2>
+<details><summary>Physics</summary><div class="links"><a href="#">Notes</a><a href="#">PYQ</a><a href="#">Model Paper</a></div></details>
+<details><summary>Chemistry</summary><div class="links"><a href="#">Notes</a><a href="#">PYQ</a><a href="#">Model Paper</a></div></details>
+<details><summary>Math</summary><div class="links"><a href="#">Notes</a><a href="#">PYQ</a><a href="#">Model Paper</a></div></details>
+<details><summary>Biology</summary><div class="links"><a href="#">Notes</a><a href="#">PYQ</a><a href="#">Model Paper</a></div></details>
+</section>
+
+<!-- ✅ Programming Languages (Notes only) -->
+<section class="section-content" id="programming">
+<h2>💻 Programming Languages Notes</h2>
+<div class="links">
+<script>
+const languages = ["C","C++","Java","Python","JavaScript"];
+for(let i=0;i<languages.length;i++){
+    let fileName = "Programming_"+languages[i]+"_Notes.pdf";
+    document.write('<a href="'+baseURL+fileName+'" target="_blank">'+languages[i]+' Notes</a>');
+}
+</script>
+</div>
+</section>
+
+<!-- ✅ Affiliate Marketing Section -->
+<<section class="section-content affiliate-section" id="affiliate">
+<h2 style="text-align:center; margin-bottom:30px;">🛍 Recommended Study Products</h2>
+
+<div class="affiliate-slideshow" style="max-width:700px; margin:0 auto; position:relative; overflow:hidden; border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.2);">
+
+    <!-- Laptop Product -->
+    <div class="product-slide" style="display:block; text-align:center; padding:20px; background:#f9f9f9;">
+        <div class="product-images" style="position:relative; max-width:400px; margin:0 auto; border-radius:15px;">
+            <img src="C:/Users/RAUSHAN/Downloads/study hub/Screenshot 2025-10-19 203928.png" class="prod-img" style="width:100%; border-radius:15px;">
+            <img src="C:/Users/RAUSHAN/Downloads/study hub/Screenshot 2025-10-19 203940.png" class="prod-img" style="width:100%; border-radius:15px; display:none;">
+            <img src="C:\Users\RAUSHAN\Downloads\study hub\Screenshot 2025-10-19 211550.png" class="prod-img" style="width:100%; border-radius:15px; display:none;">
+        </div>
+        <p style="font-size:1.2em; font-weight:bold; color:#0056b3; margin-top:15px;">Best Laptop for Students</p>
+        <a href="https://amzn.to/49bJsiK" target="_blank"
+           style="display:inline-block; margin-top:10px; padding:12px 25px; background:#00aaff; color:#fff; border-radius:10px; font-weight:bold; transition:0.3s;">
+           Buy on Amazon
+        </a>
+    </div>
+
+    <!-- Calculator Product -->
+    <div class="product-slide" style="display:none; text-align:center; padding:20px; background:#f9f9f9;">
+        <div class="product-images" style="position:relative; max-width:400px; margin:0 auto; border-radius:15px;">
+            <img src="C:/Users/RAUSHAN/Downloads/study hub/Screenshot 2025-10-19 210817.png" class="prod-img" style="width:100%; border-radius:15px;">
+            <img src="C:/Users/RAUSHAN/Downloads/study hub/Screenshot 2025-10-19 210830.png" class="prod-img" style="width:100%; border-radius:15px; display:none;">
+            <img src="C:/Users/RAUSHAN/Downloads/study hub/Screenshot 2025-10-19 210845.png" class="prod-img" style="width:100%; border-radius:15px; display:none;">
+        </div>
+        <p style="font-size:1.2em; font-weight:bold; color:#0056b3; margin-top:15px;">Scientific Calculator (Casio FX-991EX)</p>
+        <a href="https://amzn.to/4q9AJ6K" target="_blank"
+           style="display:inline-block; margin-top:10px; padding:12px 25px; background:#00aaff; color:#fff; border-radius:10px; font-weight:bold; transition:0.3s;">
+           View Product
+        </a>
+    </div>
+
+    <!-- Add more products here in same format -->
+
+</div>
+
+<script>
+// Product Slideshow
+let prodIndex = 0;
+const productSlides = document.querySelectorAll(".affiliate-slideshow .product-slide");
+showProductSlide();
+
+function showProductSlide(){
+    productSlides.forEach(slide => slide.style.display = "none");
+    prodIndex++;
+    if(prodIndex > productSlides.length) prodIndex = 1;
+    productSlides[prodIndex-1].style.display = "block";
+    showImages(prodIndex-1);
+    setTimeout(showProductSlide, 8000); // 8s per product
+}
+
+// Image slideshow inside each product
+function showImages(productIdx){
+    const images = productSlides[productIdx].querySelectorAll(".prod-img");
+    let imgIndex = 0;
+    images.forEach(img => img.style.display="none");
+    images[imgIndex].style.display="block";
+
+    if(images.length < 2) return; // Skip if only 1 image
+
+    setInterval(()=>{
+        images[imgIndex].style.display="none";
+        imgIndex++;
+        if(imgIndex >= images.length) imgIndex = 0;
+        images[imgIndex].style.display="block";
+    }, 5500); // 2.5s per image
+}
+</script>
+</section>
+
+
+
+<!-- ✅ Blog + AdSense -->
+<section class="section-content blog-section" id="blog">
+<h2>📝 StudyHub Blog</h2>
+<div class="blog-post">
+<h3>How to Score Good Marks in Polytechnic Exams</h3>
+<p>Focus on PYQs, revise regularly, and maintain short notes for better memory.</p>
+</div>
+<div class="blog-post">
+<h3>Top 5 Programming Languages to Learn in 2025</h3>
+<p>Java, Python, C++, JavaScript, and Kotlin dominate the tech industry.</p>
+</div>
+<div style="text-align:center; margin-top:20px;">
+<p>Advertisement</p>
+<script>// AdSense script here</script>
+</div>
+</section>
+
+<!-- ✅ Career Guidance -->
+<section class="section-content career-section" id="career">
+<h2>🎯 Career Guidance for Polytechnic Students</h2>
+<ul>
+<li>Go for B.Tech, AMIE, or Diploma to Degree programs.</li>
+<li>Prepare for Government Exams like SSC JE, RRB, ISRO, DRDO.</li>
+<li>Try private jobs: core companies, IT firms, startups.</li>
+<li>Start freelancing or online teaching (use your StudyHub blog).</li>
+<li>Build LinkedIn + Portfolio website (to attract companies).</li>
+</ul>
+</section>
+
+<!-- ✅ Project Ideas -->
+<section class="section-content project-section" id="project">
+<h2>💡 Polytechnic Project Ideas</h2>
+<ul>
+<li>AgriGPT – AI Based Smart Krishi Guide</li>
+<li>GreenPost – Social Media for Environmental Action</li>
+<li>RealConnect – Real Life Based Social Network</li>
+<li>IoT Based Smart Waste Bin</li>
+<li>Smart College ERP using Java & MySQL</li>
+<li>Face Recognition Attendance System</li>
+</ul>
+</section>
+
+<!-- ✅ Contact -->
+<section class="contact-section" id="contact">
+<h2>📞 Contact Information</h2>
+<p>
+<strong>Name:</strong> Misha Kumari<br>
+<strong>Branch:</strong> Computer Science & Engineering (CSE)<br>
+<strong>College:</strong> Government Polytechnic College, Aurangabad<br>
+<strong>Phone:</strong> <a href="tel:+919508408062">+91 95084 08062</a><br>
+<strong>Email:</strong> <a href="mailto:mishakumari@gmail.com">mishakumari@gmail.com</a>
+</p>
+</section>
+
+<footer>
+&copy; 2025 StudyHub | Designed by Misha Kumari & Rao Sahab 🌟
+</footer>
+
+<script>
+function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavior:"smooth"}); }
+function showSection(id){
+    document.querySelectorAll('.section-content').forEach(s => s.style.display='none');
+    document.getElementById(id).style.display='block';
+    scrollToSection(id);
+}
+</script>
+
+</body>
+</html>
